@@ -1,0 +1,60 @@
+services:
+  proxy:
+    image: nginx:1.27-alpine
+    depends_on:
+      - status
+      - multi_auth_web
+    # Share network namespace with multi_auth_web so nginx can reach
+    # the localhost-only dashboard on 127.0.0.1:3435.
+    network_mode: "service:multi_auth_web"
+    volumes:
+      - ./docker/nginx/opencode-multi-auth-proxy.conf:/etc/nginx/conf.d/default.conf:ro
+
+  status:
+    build:
+      context: .
+      dockerfile: docker/status/Dockerfile
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3436"
+      ACCOUNTS_JSON: /root/.config/opencode-multi-auth/accounts.json
+      CACHE_SECONDS: "3"
+      EXPIRING_SOON_HOURS: "48"
+    volumes:
+      - type: bind
+        source: ${OPENCODE_MULTI_AUTH_DIR:-./data/opencode-multi-auth}
+        target: /root/.config/opencode-multi-auth
+        read_only: true
+    expose:
+      - "3436"
+
+  multi_auth_web:
+    build:
+      context: .
+      dockerfile: docker/multi-auth-web/Dockerfile
+      args:
+        MULTI_AUTH_REPO: https://github.com/guard22/opencode-multi-auth-codex.git
+        MULTI_AUTH_REF: main
+    # Publish nginx (proxy service) on the shared network namespace.
+    ports:
+      - "3434:3434"
+      # OAuth callback ports used by opencode-multi-auth-codex (DEFAULT_REDIRECT_PORTS).
+      - "1455-1459:1455-1459"
+    volumes:
+      - type: bind
+        source: ${OPENCODE_MULTI_AUTH_DIR:-./data/opencode-multi-auth}
+        target: /root/.config/opencode-multi-auth
+      - type: bind
+        source: ${CODEX_DIR:-./data/codex}
+        target: /root/.codex
+    expose:
+      - "3435"
+
+  # NOTE: Account creation (OAuth) may require copy/pasting a URL from logs.
+
+  # Optional: OpenCode web server (not used by proxy config).
+  # opencode_web:
+  #   image: opencode-web:local
+  #   ports:
+  #     - "4096:4096"
+  #   command: ["opencode", "web", "--hostname", "0.0.0.0", "--port", "4096"]

@@ -1,0 +1,19 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/settings/
+title: NCWJJ - Homepage
+base: http://localhost:3005/
+hideErrors: true
+theme: dark
+color: slate
+
+background:
+  image: https://picsum.photos/1920/1080
+  blur: sm
+  saturate: 100
+  brightness: 50
+  opacity: 100
+
+fullWidth: true
+useEqualHeights: true
+maxGroupColumns: 5

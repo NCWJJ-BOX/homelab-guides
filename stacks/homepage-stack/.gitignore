@@ -1,0 +1,6 @@
+/.env
+/config-src/
+/config-src.tar.gz
+*.bak.*
+*.rollback.*
+/config/logs/

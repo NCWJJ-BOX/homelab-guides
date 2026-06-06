@@ -1,0 +1,7 @@
+# Example Proxmox config (used by some widgets).
+# Fill these if you use proxmox widgets.
+
+pve:
+  url: https://192.168.0.66:8006
+  token: pulse-monitor@pam!prom
+  secret: CHANGE_ME

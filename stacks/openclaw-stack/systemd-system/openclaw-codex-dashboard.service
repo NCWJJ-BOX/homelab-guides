@@ -1,0 +1,20 @@
+[Unit]
+Description=OpenClaw Codex Dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ncwjj
+WorkingDirectory=/home/ncwjj/openclaw-codex-dashboard
+Environment=PORT=18888
+Environment=BIND=0.0.0.0
+Environment=OPENCLAW_AGENT=main
+# Optional: set a separate password for dashboard login
+# Environment=DASH_PASSWORD=CHANGE_ME
+ExecStart=/usr/bin/node /home/ncwjj/openclaw-codex-dashboard/server.js
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

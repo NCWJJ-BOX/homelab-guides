@@ -1,0 +1,9 @@
+# Local secrets / runtime data
+data/accounts.json
+data/opencode-multi-auth/
+data/codex/
+.env
+
+# Python bytecode
+__pycache__/
+*.pyc

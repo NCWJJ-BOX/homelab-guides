@@ -1,0 +1,16 @@
+.env
+.env.*
+
+# Dashboard dependencies
+dashboard/node_modules/
+
+# Local exports/artifacts
+export/
+
+# Never commit runtime state
+.openclaw/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.log

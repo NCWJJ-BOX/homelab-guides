@@ -33,6 +33,14 @@
 | [Tailscale Exit Node](networking/tailscale-exitnode.md) | Tailscale exit node + subnet router |
 | [ZeroTier Exit Node](networking/zerotier-exitnode.md) | ZeroTier exit node บน Proxmox |
 
+## Docker Stacks
+
+| Stack | Description |
+|-------|-------------|
+| [OpenClaw Codex Dashboard](stacks/openclaw-stack/) | OpenClaw gateway + Codex Dashboard + Caddy reverse proxy |
+| [OpenCode Dev Stack](stacks/opencode-dev-stack-guide/) | OpenCode multi-auth + accounts status dashboard |
+| [Homepage Dashboard](stacks/homepage-stack/) | Homepage dashboard with prebuilt config |
+
 ## Troubleshooting
 
 | Guide | Description |

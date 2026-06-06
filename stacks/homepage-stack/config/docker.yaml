@@ -1,0 +1,5 @@
+# Optional Docker integration config.
+# Homepage can also work with only /var/run/docker.sock mounted.
+
+# docker:
+#   host: unix:///var/run/docker.sock

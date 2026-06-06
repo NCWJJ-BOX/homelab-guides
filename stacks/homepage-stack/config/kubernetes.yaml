@@ -1,0 +1,5 @@
+# Optional Kubernetes integration config.
+
+# kubernetes:
+#   cluster:
+#     show: false

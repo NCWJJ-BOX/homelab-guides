@@ -1,0 +1,37 @@
+# For configuration options and examples, please see:
+# https://gethomepage.dev/latest/configs/info-widgets
+
+- greeting:
+    text_size: xl
+    text: NCWJJ
+
+- resources:
+    cpu: true
+    memory: true
+    disk: /
+    uptime: true
+    network: true
+    refresh: 30000
+
+- search:
+    provider: google
+    target: _blank
+    showSearchSuggestions: true
+
+- openmeteo:
+    label: Bangkok
+    latitude: 13.7563
+    longitude: 100.5018
+    timezone: Asia/Bangkok
+    units: metric
+    cache: 60
+    format:
+      maximumFractionDigits: 0
+
+- datetime:
+    text_size: 2xl
+    locale: th-TH
+    format:
+      dateStyle: short
+      timeStyle: short
+      hourCycle: h23

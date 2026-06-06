@@ -1,0 +1,14 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+    ports:
+      - "3005:3000"
+    environment:
+      - HOMEPAGE_ALLOWED_HOSTS=*
+      - NODE_OPTIONS=--dns-result-order=ipv4first
+    volumes:
+      - ./config:/app/config:rw
+      # Optional: enable Docker integration widgets
+      - /var/run/docker.sock:/var/run/docker.sock:ro

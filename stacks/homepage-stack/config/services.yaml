@@ -1,0 +1,142 @@
+- Monitoring:
+    - Grafana:
+        href: http://MONITOR_HOST:3000
+        description: Monitoring and Dashboard
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/grafana.png
+        widget:
+            hide_errors: true
+            type: grafana
+            version: 2
+            url: http://MONITOR_HOST:3000
+            username: GRAFANA_USERNAME_CHANGE_ME
+            password: GRAFANA_PASSWORD_CHANGE_ME
+            fields:
+              - dashboards
+              - datasources
+              - totalalerts
+              - alertstriggered
+    - Prometheus:
+        href: http://MONITOR_HOST:9090
+        description: Metrics and Targets
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/prometheus.png
+    - Uptime Kuma:
+        href: http://HOMEPAGE_HOST:3006
+        description: Monitor your services
+        icon: https://raw.githubusercontent.com/louislam/uptime-kuma/master/public/icon.png
+        widget:
+            type: uptimekuma
+            url: http://HOMEPAGE_HOST:3006
+            slug: lan
+            fields:
+              - up
+              - down
+              - uptime
+              - incident
+            hide_errors: true
+    - Pi-hole:
+        href: http://MONITOR_HOST/admin
+        description: Network wide ad blocker
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/pi-hole.png
+        widget:
+            hide_errors: true
+            type: pihole
+            url: http://MONITOR_HOST
+            version: 6
+            key: PIHOLE_PASSWORD_CHANGE_ME
+
+- Dev Tools:
+    - Portainer:
+        href: https://PORTAINER_DOMAIN
+        description: Docker management
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/portainer.png
+        widget:
+            type: portainer
+            url: https://HOMEPAGE_HOST:9443
+            env: 1
+            key: PORTAINER_API_KEY_CHANGE_ME
+            fields:
+              - running
+              - stopped
+              - total
+            hide_errors: true
+    - Jenkins:
+        href: https://JENKINS_DOMAIN/
+        description: CI CD automation
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/jenkins.png
+    - n8n:
+        href: https://N8N_DOMAIN/
+        description: Workflow automation
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/n8n.png
+    - OpenCode:
+        href: http://DEV_HOST:4096
+        description: OpenCode web
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/code.png
+    - Multi Auth:
+        href: http://DEV_HOST:3434
+        description: OpenCode multi auth dashboard
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/authentik.png
+
+- NAS Apps:
+    - NAS Local:
+        href: http://NAS_HOST:5000/
+        description: NAS local link
+
+- Hypervisors:
+    - Proxmox:
+        href: https://PVE_HOST:8006
+        description: Virtualization host
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/proxmox.png
+        widget:
+            hide_errors: true
+            type: proxmox
+            url: https://PVE_HOST:8006
+            username: PVE_TOKEN_ID_CHANGE_ME
+            password: PVE_TOKEN_SECRET_CHANGE_ME
+            node: PVE_NODE_NAME_CHANGE_ME
+            fields:
+              - vms
+              - lxc
+              - resources.cpu
+              - resources.mem
+
+- Game Servers:
+    - Pterodactyl Panel:
+        href: http://PTERO_HOST
+        description: Pterodactyl panel
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/pterodactyl.png
+    - mc-paper:
+        href: http://PTERO_HOST/server/1c260823
+        description: Minecraft Paper with Geyser and Floodgate
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/minecraft.png
+
+- Network:
+    - OPNsense:
+        href: http://OPNSENSE_HOST
+        description: Router
+        icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/opnsense.png
+        widget:
+            type: opnsense
+            url: http://OPNSENSE_HOST
+            username: OPNSENSE_API_KEY_CHANGE_ME
+            password: OPNSENSE_API_SECRET_CHANGE_ME
+            fields:
+              - cpu
+              - memory
+              - wanUpload
+              - wanDownload
+            hide_errors: true
+
+- Local / Misc:
+    - Homepage:
+        href: http://localhost:3005/
+        description: This Homepage instance
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/homepage.png
+    - MySpeed:
+        href: http://HOMEPAGE_HOST:5216/
+        description: Internal speed test
+        icon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/speedtest-tracker.png
+        widget:
+            hide_errors: true
+            type: myspeed
+            url: http://HOMEPAGE_HOST:5216
+            password: MYSPEED_PASSWORD_CHANGE_ME

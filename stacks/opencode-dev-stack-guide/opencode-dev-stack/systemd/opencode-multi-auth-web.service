@@ -1,0 +1,17 @@
+[Unit]
+Description=OpenCode Multi Auth Web Dashboard (Backend)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ncwjj
+WorkingDirectory=/home/ncwjj
+Environment=HOME=/home/ncwjj
+EnvironmentFile=-/home/ncwjj/.config/opencode/multi-auth.env
+ExecStart=/home/ncwjj/.local/bin/opencode-multi-auth-web --host 127.0.0.1 --port 3435
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

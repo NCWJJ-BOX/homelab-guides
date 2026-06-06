@@ -1,0 +1,16 @@
+{
+  "name": "openclaw-codex-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small web UI to manage OpenClaw openai-codex OAuth profiles",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "node-pty": "^1.0.0",
+    "ws": "^8.18.0"
+  }
+}

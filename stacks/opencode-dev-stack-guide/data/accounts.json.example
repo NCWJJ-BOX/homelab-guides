@@ -1,0 +1,16 @@
+{
+  "activeAlias": "work",
+  "accounts": {
+    "work": {
+      "alias": "work",
+      "email": "you@example.com",
+      "usageCount": 0,
+      "expiresAt": null,
+      "rateLimitedUntil": null,
+      "rateLimits": {
+        "fiveHour": { "limit": 100, "remaining": 100, "resetAt": null },
+        "weekly": { "limit": 500, "remaining": 500 }
+      }
+    }
+  }
+}

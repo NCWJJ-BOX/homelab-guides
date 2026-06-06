@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenCode Multi Auth Status Table
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ncwjj
+WorkingDirectory=/opt/opencode-multi-auth-status
+Environment=HOME=/home/ncwjj
+Environment=HOST=127.0.0.1
+Environment=PORT=3436
+Environment=MULTI_AUTH_BIN=/home/ncwjj/.local/bin/opencode-multi-auth
+ExecStart=/usr/bin/python3 /opt/opencode-multi-auth-status/server.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

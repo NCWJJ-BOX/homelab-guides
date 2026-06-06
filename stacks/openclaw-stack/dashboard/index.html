@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>OpenClaw Codex Dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <div class="kicker">OpenClaw</div>
+          <h1>Codex OAuth Profiles</h1>
+          <div class="sub">Add/manage multiple <code>openai-codex</code> OAuth logins without SSH.</div>
+        </div>
+        <div class="auth">
+          <label>
+            <div class="label">Password</div>
+            <input id="password" type="password" placeholder="OpenClaw gateway password" />
+          </label>
+          <button id="savePwd" class="btn secondary">Save</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="row">
+            <div>
+              <h2>Profiles</h2>
+              <div class="hint">Stored in <code>~/.openclaw/agents/&lt;agent&gt;/agent/auth-profiles.json</code> (auto refreshes when this file changes)</div>
+            </div>
+          <div class="actions">
+            <button id="refresh" class="btn secondary">Refresh</button>
+            <button id="startLogin" class="btn">Add Codex OAuth</button>
+          </div>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <table class="table" id="profilesTable">
+          <thead>
+            <tr>
+              <th>Profile ID</th>
+              <th>Email</th>
+              <th>Type</th>
+              <th>Last Used</th>
+              <th>Expires</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <div>
+            <h2>Rotation Order</h2>
+            <div class="hint">OpenClaw can rotate across multiple Codex profiles. Set order to lock rotation list.</div>
+          </div>
+          <div class="actions">
+            <button id="loadOrder" class="btn secondary">Load</button>
+            <button id="saveOrder" class="btn">Save Order</button>
+          </div>
+        </div>
+
+        <div class="hint">Put one profileId per line (empty = clear override and use default/round-robin).</div>
+        <textarea id="order" rows="5" spellcheck="false" placeholder="openai-codex:you@example.com"></textarea>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <div>
+            <h2>Round Robin</h2>
+            <div class="hint">Automatically rotates the first profile after each observed usage (based on <code>usageStats.lastUsed</code>).</div>
+          </div>
+          <div class="actions">
+            <button id="rrSave" class="btn">Save</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top: 10px; gap: 16px;">
+          <label style="display:flex; gap:10px; align-items:center;">
+            <input id="rrEnabled" type="checkbox" style="width:auto; min-width:0;" />
+            <span class="hint" style="margin:0;">Enable round-robin</span>
+          </label>
+          <label style="display:flex; gap:10px; align-items:center; margin-left:auto;">
+            <span class="hint" style="margin:0;">Check interval (ms)</span>
+            <input id="rrInterval" type="number" min="300" step="100" value="1500" style="width:140px; min-width:0;" />
+          </label>
+        </div>
+        <div class="hint">Tip: keep <code>Rotation Order</code> empty to let the service manage the list automatically.</div>
+      </section>
+    </div>
+
+    <dialog id="dlg" class="dlg">
+      <form method="dialog" class="dlgBox">
+        <div class="dlgHead">
+          <div>
+            <div class="kicker">OpenAI Codex OAuth</div>
+            <div class="dlgTitle">Login Session</div>
+          </div>
+          <button id="closeDlg" class="btn secondary" value="close">Close</button>
+        </div>
+        <pre id="term" class="term"></pre>
+        <div class="dlgFoot">
+          <input id="termInput" type="text" placeholder="Paste redirect URL / answer prompts then press Enter (model can be changed later)" />
+          <button id="send" class="btn" value="noop">Send</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

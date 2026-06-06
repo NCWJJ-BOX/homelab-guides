@@ -1,0 +1,16 @@
+[Unit]
+Description=OpenClaw Codex Dashboard
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/openclaw-codex-dashboard
+ExecStart=/usr/bin/node %h/openclaw-codex-dashboard/server.js
+Restart=on-failure
+RestartSec=2
+Environment=PORT=18888
+Environment=BIND=0.0.0.0
+Environment=OPENCLAW_AGENT=main
+
+[Install]
+WantedBy=default.target
